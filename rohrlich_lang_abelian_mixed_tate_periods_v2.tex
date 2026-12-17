@@ -70,19 +70,28 @@
 \subjclass[2020]{Primary 11J81, 11J91; Secondary 11G15, 14C30, 14F42, 14K22}
 \keywords{Grothendieck's period conjecture, linear disjointness, abelian varieties, mixed Tate motives, Rohrlich--Lang conjecture, Gamma function, Mumford--Tate group}
 
+\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
+
 \begin{document}
 
 \maketitle
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 12, 2026. This version: December 13, 2026.
+\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Building on $2$-adic Galois density and compatible presentations for rational mixed Tate motives over number fields---established in our companion preprint---together with December 2026 preprints on the period orbit bound and the Mumford--Tate conjecture for abelian varieties, we prove two transcendence theorems. First, for every nonzero abelian variety $A/\Qbar$, the period field $\Qbar(P_A)$ and the mixed Tate period field $\calP_{\MTM}$ are linearly disjoint over $\Qbar(\pi)$ inside $\CC$, via a reductive--unipotent Goursat lemma and pure-transcendental localization (using classical CM Mumford--Tate theory rather than the general Mumford--Tate preprint when $A$ has CM). Second, from the period orbit bound alone together with classical CM and universal-distribution results, we establish the Rohrlich--Lang conjecture in its positive-root-saturated form: $\trdeg_{\Qbar}\Qbar(\pi, \Gamma(1/n), \dots, \Gamma((n-1)/n)) = 1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$, every polynomial relation arises from translation, reflection, and Gauss multiplication up to square roots (whereas bare ideal generation fails already at $n = 12$), and $L_\Gamma$ is linearly disjoint from $\calP_{\MTM}$ over $\Qbar(\pi)$.
+Building on $2$-adic Galois density and compatible presentations for rational mixed Tate motives over number fields---established in our companion preprint---together with December 2026 preprints on the period orbit bound and the Mumford--Tate conjecture for abelian varieties, we prove two transcendence theorems. First, for every nonzero abelian variety $A/\Qbar$, the period field $\Qbar(P_A)$ and the mixed Tate period field $\calP_{\MTM}$ are linearly disjoint over $\Qbar(\pi)$ inside $\CC$, via a reductive--unipotent Goursat lemma and pure-transcendental localization (using classical CM Mumford--Tate theory rather than the general Mumford--Tate preprint when $A$ has CM). Second, from the period orbit bound alone together with classical CM and universal-distribution results, we establish the Rohrlich--Lang conjecture in its positive-root-saturated form: $\trdeg_{\Qbar}\Qbar(\pi, \Gamma(1/n), \dots, \Gamma((n-1)/n)) = 1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$, every polynomial relation arises from translation, reflection, and Gauss multiplication up to square roots (whereas bare ideal generation fails already at $n = 12$), and $L_\Gamma$ is linearly disjoint from $\calP_{\MTM}$ over $\Qbar(\pi)$. To the extent permitted by Mathlib, the main results are verified in Lean (via two separate formalizations, by the author and independently by M.~Kosters).\footnotemark[2]
 \end{abstract}
+\footnotetext[1]{\fontsize{6.8}{7.8}\selectfont\raggedright Public chronology (all times UTC):
+\chronitem 2026-12-13, 08:49:11 UTC --- v1 (GitHub, first public release): Full PDF and \LaTeX{} source posted publicly (\href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v1.03}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v1.03}}).
+\chronitem 2026-12-13, 08:54:06 UTC --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25148887}{doi:10.5281/zenodo.25148887} (latest version at \href{https://doi.org/10.5281/zenodo.25148886}{doi:10.5281/zenodo.25148886}).
+\chronitem 2026-12-13, 09:04:18 UTC --- v1 (Hexagon Math): Submitted as \href{https://hexagonmath.org/2612.01638v1}{hexagon:2612.01638v1} (published live at 10:45:31 UTC the same day).
+\chronitem 2026-12-20, 12:49 UTC --- v2 (GitHub tag \texttt{v2}; Zenodo \href{https://doi.org/10.5281/zenodo.25353625}{doi:10.5281/zenodo.25353625}): Added verified Lean~4 formalization (\href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}}) and a reference to the independent Lean~4 formalization of M.~Kosters~\cite{Kos26}; timestamp proofs on GitHub.
+}
+\footnotetext[2]{\fontsize{6.8}{7.8}\selectfont Two separate Lean~4 formalizations verify the main algebraic and conditional deductions of this paper, modulo explicit motivic and analytic hypotheses not yet in Mathlib: (1)~the author's formalization covering both main theorems and all supporting lemmas and examples (zero custom axioms; checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; Lean source: \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}}), and (2)~an independent formalization by M.~Kosters~\cite{Kos26} of the saturated Rohrlich theorem, the transcendence-degree formula, and the counterexample to bare ideal generation. Details: (1)~In the author's formalization, the Goursat isomorphism steps of Lemma~\ref{lem:goursat}, the transcendence-degree squeeze, pure-transcendental linear disjointness and directed-union steps of Theorem~\ref{thm:disjointness}, the abstract obstruction of Remark~\ref{rem:pure-abelian}, the Kubert spanning and parity identities of Lemma~\ref{lem:kubert}, the index counts and Gamma recurrence of Lemma~\ref{lem:cyclic-curves}, the level-$12$ obstruction of Example~\ref{ex:n12}, and the low-level spanning sets of Example~\ref{ex:low-levels} are proved unconditionally; the deductions of Lemmas~\ref{lem:goursat}, \ref{lem:kubert} and~\ref{lem:cyclic-curves}, of Theorem~\ref{thm:disjointness}, of the level-$n$ and linear-disjointness steps of Theorem~\ref{thm:rohrlich-lang} (including $2\,\Sat(R_n) \subseteq R_n$ and binomial generation of the level-$n$ relation ideal), and of Examples~\ref{ex:n12} and~\ref{ex:joint-mtm} are proved from explicitly stated hypotheses; the motivic and monodromy inputs, the analytic $L$-value formulas, the geometry of the curves $C_d$, the specialization to actual Gamma values, and the global translation step remain outside the formalization. (2)~Independently, M.~Kosters~\cite{Kos26} formalized the multiplicative form of Rohrlich's conjecture up to a positive integer power and the transcendence-degree formula of Theorem~\ref{thm:rohrlich-lang}(1), taking OpenAI's CM-period, Gamma-label and transcendence-degree results as hypotheses, together with an unconditional proof that the level-$12$ relation of Example~\ref{ex:n12}, in an equivalent form obtained by reflection, is not generated by the reflection and multiplication formulas.}
 
 \section{Introduction}
 
@@ -827,7 +836,7 @@ Remark~\ref{rem:pure-abelian} explains why Theorem~\ref{thm:disjointness} requir
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result and claim in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 {\raggedright
 \begin{thebibliography}{OAI-Mon}
@@ -879,6 +888,9 @@ R.~Hain and M.~Matsumoto, \emph{Weighted completion of Galois groups and Galois 
 
 \bibitem[HW22]{HW22}
 A.~Huber and G.~W\"ustholz, \emph{Transcendence and Linear Relations of $1$-Periods}, Cambridge Tracts in Math.\ \textbf{227}, Cambridge Univ.\ Press, Cambridge, 2022.
+
+\bibitem[Kos26]{Kos26}
+M.~Kosters, \emph{Rohrlich's conjecture on Gamma values}, Lean~4 formalization, December 2026, \url{https://github.com/michielkosters/lean/blob/main/Rohrlich/Main.lean}
 
 \bibitem[KR78]{KR78}
 N.~Koblitz and D.~Rohrlich, \emph{Simple factors in the Jacobian of a Fermat curve}, Canad.\ J.\ Math.\ \textbf{30} (1978), no.~6, 1183--1205.

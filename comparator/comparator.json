@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "RohrlichLang",
+  "theorem_names": [
+    "RohrlichLang.Statements.lem_2_1_kernel_slice_surj",
+    "RohrlichLang.Statements.lem_2_1_goursat_iso",
+    "RohrlichLang.Statements.lem_2_1_identity_component_reduction",
+    "RohrlichLang.Statements.lem_2_1_reductive_unipotent_goursat",
+    "RohrlichLang.Statements.thm_1_1_step3_orbit_squeeze",
+    "RohrlichLang.Statements.thm_1_1_step4_pure_transc_linear_disjoint",
+    "RohrlichLang.Statements.thm_1_1_directed_union_linear_disjoint",
+    "RohrlichLang.Statements.thm_1_1_linear_disjoint_consequences",
+    "RohrlichLang.Statements.thm_1_1_abelian_mtm_linear_disjointness",
+    "RohrlichLang.Statements.rem_3_1_pure_abelian_obstruction",
+    "RohrlichLang.Statements.lem_4_1_1_kubert_span",
+    "RohrlichLang.Statements.lem_4_1_2_even_odd_distributions",
+    "RohrlichLang.Statements.lem_4_1_2_rank_and_integral_freeness",
+    "RohrlichLang.Statements.lem_4_1_3_gamma_upper_bound",
+    "RohrlichLang.Statements.lem_4_2_1_cyclic_curve_counts_and_beta",
+    "RohrlichLang.Statements.lem_4_2_2_hodge_character_sums_and_mt_dim",
+    "RohrlichLang.Statements.thm_1_2_1_square_root_saturation",
+    "RohrlichLang.Statements.thm_1_2_1_binomial_ideal_generation",
+    "RohrlichLang.Statements.thm_1_2_1_rohrlich_lang_main",
+    "RohrlichLang.Statements.thm_1_2_2_gamma_mtm_linear_disjointness",
+    "RohrlichLang.Statements.ex_5_1_level_12_obstruction",
+    "RohrlichLang.Statements.ex_5_1_gamma_triplication_identity",
+    "RohrlichLang.Statements.ex_5_2_low_level_bases",
+    "RohrlichLang.Statements.ex_5_3_joint_gamma_mtm_independence"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

@@ -1,28 +1,28 @@
 # The Rohrlich–Lang Conjecture Holds; Abelian and Mixed Tate Periods Are Disjoint
 
-**Author:** Dave Goel (`ORCID: 0009-0008-7568-1943`)  
-**Version:** `v1.03` (First version: December 12, 2026; This version: December 13, 2026)  
-**Companion preprint (core mixed Tate period conjecture):** [Zenodo DOI 10.5281/zenodo.25141986](https://doi.org/10.5281/zenodo.25141986) · [Hexagon 2612.01575](https://hexagonmath.org/works/2612.01575)
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v2` (First version: December 12, 2026; This version: December 20, 2026)  
+**Preprint:** [Zenodo (latest version): 10.5281/zenodo.25148886](https://doi.org/10.5281/zenodo.25148886) | [Hexagon 2612.01638](https://hexagonmath.org/2612.01638)
 
-## Overview
+## Abstract
 
-This repository holds the standalone LaTeX source, compiled PDF (19 pages, 3 figures), 300-DPI figure renders, and sample generic cover letter for *The Rohrlich–Lang Conjecture Holds; Abelian and Mixed Tate Periods Are Disjoint*.
+Building on 2-adic Galois density and compatible presentations for rational mixed Tate motives over number fields—established in our companion preprint—together with December 2026 preprints on the period orbit bound and the Mumford–Tate conjecture for abelian varieties, we prove two transcendence theorems. First, for every nonzero abelian variety A over Q̄, the period field Q̄(P_A) and the mixed Tate period field P_MTM are linearly disjoint over Q̄(π) inside C, via a reductive–unipotent Goursat lemma and pure-transcendental localization (using classical CM Mumford–Tate theory rather than the general Mumford–Tate preprint when A has CM). Second, from the period orbit bound alone together with classical CM and universal-distribution results, we establish the Rohrlich–Lang conjecture in its positive-root-saturated form: trdeg_Q̄ Q̄(π, Γ(1/n), ..., Γ((n−1)/n)) = 1 + ½φ(n) for every n ≥ 3, every polynomial relation arises from translation, reflection, and Gauss multiplication up to square roots (whereas bare ideal generation fails already at n = 12), and L_Γ is linearly disjoint from P_MTM over Q̄(π). To the extent permitted by Mathlib, the main results are verified in Lean (via two separate formalizations, by the author and independently by M. Kosters).
 
-We prove two main transcendence results:
-1. **Linear disjointness of pure abelian and mixed Tate periods (Theorem 1.1):** For every nonzero abelian variety $A/\overline{\mathbb{Q}}$, the period field $\overline{\mathbb{Q}}(P_A)$ and the rational mixed Tate period field $\mathcal{P}_{\mathrm{MTM}}$ are linearly disjoint over $\overline{\mathbb{Q}}(\pi)$ inside $\mathbb{C}$.
-2. **Full Rohrlich–Lang conjecture & joint disjointness (Theorem 1.2):** From the December 2026 period orbit bound and classical CM abelian-variety and universal-distribution theory alone, $\operatorname{trdeg}_{\overline{\mathbb{Q}}}\overline{\mathbb{Q}}(\pi, \Gamma(1/n), \dots, \Gamma((n-1)/n)) = 1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$, every algebraic relation stems from translation, reflection, and Gauss multiplication up to taking square roots (whereas bare ideal generation fails already at $n = 12$), and the full rational Gamma field $L_\Gamma$ is linearly disjoint from $\mathcal{P}_{\mathrm{MTM}}$ over $\overline{\mathbb{Q}}(\pi)$.
+## Lean 4 Formalization
+
+- **Two separate Lean 4 formalizations** verify the main algebraic and conditional deductions of this paper, modulo explicit motivic and analytic hypotheses not yet in Mathlib: (1) this repository (`lean/` & `comparator/`, tag `v2`, zero custom axioms, checked with `lake comparator` using `nanoda 0.4.32`) at [`tree/v2/lean`](https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean) covering both main theorems and all supporting lemmas and examples (see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)), and (2) an independent formalization by Michiel Kosters (`Rohrlich/Main.lean`) at [https://github.com/michielkosters/lean/blob/main/Rohrlich/Main.lean](https://github.com/michielkosters/lean/blob/main/Rohrlich/Main.lean).
 
 ## Contents
 
-- `paperD_106_v1.03_f752a1f3.pdf` — Compiled standalone manuscript (19 pages, US Letter)
-- `paperD_106_v1.03_ea1dc63c.tex` — Single-file self-contained LaTeX source (compiles cleanly with standard `pdflatex`)
-- `cover_letter_106D_v1.04_22db317d.pdf` / `cover_letter_106D_v1.04_7c82867f.tex` — Sample generic cover letter
-- `figures/` — 300-DPI color and grayscale figure renders (`fig1_overview`, `fig2_cm_tate_disjointness`, `fig3_rohrlich_lang`)
+- `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf` — Preprint manuscript PDF (`v2`, 19 pages; MD5 `9119ad739de6d5a6bc57c5b0dd16deda`).
+- `rohrlich_lang_abelian_mixed_tate_periods_v2.tex` — Public LaTeX source (`v2`; MD5 `fd3bc78227ca1388161b93aef6238396`).
+- `figures/` — Figure images (300 DPI PNG; unchanged from `v1.03`; the TeX draws figures inline with TikZ).
+- `lean/` & `comparator/` — Lean 4 (`v4.35.0`) formalization companion and sandboxed `lake comparator` challenge suite (Apache License, Version 2.0).
+- `SHA256SUMS` — SHA-256 checksums for all tracked repository files.
 
-## Status
+The first version (`v1.03`) remains available at tag `v1.03`.
 
-This is a pure-hand first version (`v1`). Lean 4 formalization is queued separately and will be released in `v2`.
+## License
 
-## Rights
-
-All rights reserved.
+- Manuscript (`rohrlich_lang_abelian_mixed_tate_periods_v2.{pdf,tex}` and `figures/`): Copyright © Dave Goel 2026–now. All rights reserved.
+- Lean 4 formalization companion (`lean/`, `comparator/`) and repository documentation: Copyright © Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE), [`LICENSE-APACHE`](LICENSE-APACHE), and [`NOTICE`](NOTICE).
