@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-20 12:54:44 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `85a4be43d060a371bb40eb18bad5ee3399d8fbe0086d0023f87c8f1ac6854130`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-20 12:54:38 UTC** (signed by DigiCert, serial `0x3286D3C248FD3B118353900CEF46AD93`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-20 12:54 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #980929 at 2026-12-20 13:23:47 UTC** (block hash `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -20,8 +20,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `85a4be43d060a371bb40eb18bad5ee3399d8fbe0086d0023f87c8f1ac6854130`) at **`2026-12-20 12:54:38 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf.tsr` certifies `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf` (SHA-256 `ca9b8d2d085531aee887883a018143e2a2624618ca15172e4f4bb108692385a3`) at **`2026-12-20 12:54:38 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `85a4be43d060a371bb40eb18bad5ee3399d8fbe0086d0023f87c8f1ac6854130`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:54 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf.ots` certifies `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf` (SHA-256 `ca9b8d2d085531aee887883a018143e2a2624618ca15172e4f4bb108692385a3`) — **Pending Bitcoin confirmation — submitted 2026-12-20 12:54 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `85a4be43d060a371bb40eb18bad5ee3399d8fbe0086d0023f87c8f1ac6854130`) — **Confirmed in Bitcoin block #980929 at `2026-12-20 13:23:47 UTC`** (block `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`).
+- **OpenTimestamps (`.ots`):** `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf.ots` certifies `rohrlich_lang_abelian_mixed_tate_periods_v2.pdf` (SHA-256 `ca9b8d2d085531aee887883a018143e2a2624618ca15172e4f4bb108692385a3`) — **Confirmed in Bitcoin block #980929 at `2026-12-20 13:23:47 UTC`** (block `000000000000000000008bdca0d66b669933484662b6860d5a8ac99157839818`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25353625
