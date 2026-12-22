@@ -2,13 +2,17 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype}
-\usepackage{amsmath,amssymb,amsthm,booktabs,array,mathtools}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,mathtools,graphicx,enumitem}
 \usepackage[margin=1in]{geometry}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,patterns,calc,positioning,decorations.pathreplacing,shapes.geometric,backgrounds}
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black]{hyperref}
 \def\UrlBreaks{\do\/\do-\do_}
+
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
 
 \hypersetup{
   pdftitle={The Rohrlich--Lang Conjecture Holds; Abelian and Mixed Tate Periods Are Disjoint},
@@ -70,33 +74,39 @@
 \subjclass[2020]{Primary 11J81, 11J91; Secondary 11G15, 14C30, 14F42, 14K22}
 \keywords{Grothendieck's period conjecture, linear disjointness, abelian varieties, mixed Tate motives, Rohrlich--Lang conjecture, Gamma function, Mumford--Tate group}
 
-\newcommand{\chronitem}{\par\hangindent=1.05em\hangafter=1\noindent\makebox[1.05em][l]{\textbullet}}
-
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$First version: December 12, 2026.\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25148887}{December 13, 2026, 08:54 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/FAQDA.GNPJW}{mathpreprints.org/FAQDA.GNPJW}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Building on $2$-adic Galois density and compatible presentations for rational mixed Tate motives over number fields---established in our companion preprint---together with December 2026 preprints on the period orbit bound and the Mumford--Tate conjecture for abelian varieties, we prove two transcendence theorems. First, for every nonzero abelian variety $A/\Qbar$, the period field $\Qbar(P_A)$ and the mixed Tate period field $\calP_{\MTM}$ are linearly disjoint over $\Qbar(\pi)$ inside $\CC$, via a reductive--unipotent Goursat lemma and pure-transcendental localization (using classical CM Mumford--Tate theory rather than the general Mumford--Tate preprint when $A$ has CM). Second, from the period orbit bound alone together with classical CM and universal-distribution results, we establish the Rohrlich--Lang conjecture in its positive-root-saturated form: $\trdeg_{\Qbar}\Qbar(\pi, \Gamma(1/n), \dots, \Gamma((n-1)/n)) = 1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$, every polynomial relation arises from translation, reflection, and Gauss multiplication up to square roots (whereas bare ideal generation fails already at $n = 12$), and $L_\Gamma$ is linearly disjoint from $\calP_{\MTM}$ over $\Qbar(\pi)$. The main results are verified in Lean.\footnotemark[2]
+Building on $2$-adic Galois density and compatible presentations for rational mixed Tate motives over number fields---established in our companion preprint---together with December 2026 preprints on the period orbit bound and the Mumford--Tate conjecture for abelian varieties, we prove two transcendence theorems. First, for every nonzero abelian variety $A/\Qbar$, the period field $\Qbar(P_A)$ and the mixed Tate period field $\calP_{\MTM}$ are linearly disjoint over $\Qbar(\pi)$ inside $\CC$, via a reductive--unipotent Goursat lemma and pure-transcendental localization (using classical CM Mumford--Tate theory rather than the general Mumford--Tate preprint when $A$ has CM). Second, from the period orbit bound alone together with classical CM and universal-distribution results, we establish the Rohrlich--Lang conjecture in its positive-root-saturated form: $\trdeg_{\Qbar}\Qbar(\pi, \Gamma(1/n), \dots, \Gamma((n-1)/n)) = 1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$, every polynomial relation arises from translation, reflection, and Gauss multiplication up to square roots (whereas bare ideal generation fails already at $n = 12$), and $L_\Gamma$ is linearly disjoint from $\calP_{\MTM}$ over $\Qbar(\pi)$.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{\fontsize{6.6}{7.6}\selectfont\raggedright Public chronology (all times UTC):
-\chronitem 2026-12-13, 08:49:11 UTC --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v1.03}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v1.03}}).
-\chronitem 2026-12-13, 08:54:06 UTC --- v1 (Zenodo): \href{https://doi.org/10.5281/zenodo.25148887}{doi:10.5281/zenodo.25148887} (latest version at \href{https://doi.org/10.5281/zenodo.25148886}{doi:10.5281/zenodo.25148886}).
-\chronitem 2026-12-13, 09:04:18 UTC --- v1 (Hexagon Math): \href{https://hexagonmath.org/2612.01638v1}{hexagon:2612.01638v1} (published live at 10:45:31 UTC).
-\chronitem 2026-12-20, 12:49 UTC --- v2 (GitHub tag \texttt{v2}; Zenodo \href{https://doi.org/10.5281/zenodo.25353625}{doi:10.5281/zenodo.25353625}): Added Lean~4 formalization (\href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v2/lean}}) and reference to M.~Kosters~\cite{Kos26}; timestamp proofs on GitHub.
-\chronitem 2026-12-20, 14:15 UTC --- v3 (GitHub tag \texttt{v3}; Zenodo \href{https://doi.org/10.5281/zenodo.25453895}{doi:10.5281/zenodo.25453895}): Clarified Page-1 Lean formalization summary; timestamp proofs on GitHub.
-}
-\footnotetext[2]{\fontsize{6.6}{7.6}\selectfont Two separate Lean~4 verifications have been made: (1)~These results are verified in Lean~4 given the stated hypotheses described next (using only Lean's three standard axioms, checked with \texttt{lake comparator} using \texttt{nanoda 0.4.32}; source at \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v3/lean}{\texttt{github.com/david44hello/paper\_rohrlich-lang-abelian-mixed-tate-periods/tree/v3/lean}}). In our formalization, the Goursat isomorphism steps of Lemma~\ref{lem:goursat}, the transcendence-degree squeeze, pure-transcendental linear disjointness, and directed-union steps of Theorem~\ref{thm:disjointness}, the abstract obstruction of Remark~\ref{rem:pure-abelian}, the Kubert spanning and parity identities of Lemma~\ref{lem:kubert}, the index counts and Gamma recurrence of Lemma~\ref{lem:cyclic-curves}, the level-$12$ obstruction of Example~\ref{ex:n12}, and the low-level spanning sets of Example~\ref{ex:low-levels} are proved unconditionally. The deductions of Lemmas~\ref{lem:goursat}, \ref{lem:kubert}, and~\ref{lem:cyclic-curves}, of Theorem~\ref{thm:disjointness}, of the level-$n$ and linear-disjointness steps of Theorem~\ref{thm:rohrlich-lang} (including $2\,\Sat(R_n) \subseteq R_n$ and binomial generation of the level-$n$ relation ideal), and of Examples~\ref{ex:n12} and~\ref{ex:joint-mtm} are proved from explicitly stated motivic and analytic hypotheses not yet in Mathlib; the motivic and monodromy inputs, analytic $L$-value formulas, geometry of the curves $C_d$, specialization to actual Gamma values, and global translation step remain outside the formalization. (2)~Independently, M.~Kosters~\cite{Kos26} has verified the Rohrlich--Lang results in Lean~4: he formalized the multiplicative form of Rohrlich's conjecture up to a positive integer power and the transcendence-degree formula of Theorem~\ref{thm:rohrlich-lang}(1) from the CM-period, Gamma-label, and transcendence-degree hypotheses of~\cite{OAI-Mon}, together with an unconditional proof that the level-$12$ relation of Example~\ref{ex:n12} (in an equivalent form obtained by reflection) is not generated by reflection and multiplication.}
+\footnotetext[1]{Public chronology (UTC; \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-13, 08:54 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25148887}{doi:10.5281/zenodo.25148887} (latest \href{https://doi.org/10.5281/zenodo.25148886}{25148886}) $\cdot$ \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v1.03}{GitHub v1.03} $\cdot$ \href{https://hexagonmath.org/2612.01638}{Hexagon 2612.01638} $\cdot$ \href{https://mathpreprints.org/FAQDA.GNPJW/mv1/}{MathPreprints}
+\item \textbf{2026-12-20, 12:49 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25353625}{doi:10.5281/zenodo.25353625} $\cdot$ \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v2}{GitHub v2}
+\item \textbf{2026-12-20, 14:15 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25453895}{doi:10.5281/zenodo.25453895} $\cdot$ \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v3}{GitHub v3}
+\item \textbf{2026-12-22, 22:40 UTC} --- v4: \href{https://doi.org/10.5281/zenodo.25546061}{doi:10.5281/zenodo.25546061} $\cdot$ \href{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v4}{GitHub v4}
+\end{itemize}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed-tate-periods/tree/v3/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32). 13 of 24 checked statements are proved unconditionally (the Goursat isomorphism steps of Lemma~\ref{lem:goursat}, the transcendence-degree squeeze, pure-transcendental linear disjointness, and directed-union steps of Theorem~\ref{thm:disjointness}, the abstract obstruction of Remark~\ref{rem:pure-abelian}, the Kubert spanning and parity identities of Lemma~\ref{lem:kubert}, the index counts and Gamma recurrence of Lemma~\ref{lem:cyclic-curves}, the level-$12$ obstruction of Example~\ref{ex:n12}, and the low-level spanning sets of Example~\ref{ex:low-levels}), and 11 (the algebraic and distribution deductions of Lemmas~\ref{lem:goursat}, \ref{lem:kubert}, and~\ref{lem:cyclic-curves}, of Theorem~\ref{thm:disjointness}, of the fixed-level~$n$ and union-disjointness steps of Theorem~\ref{thm:rohrlich-lang} including $2\,\Sat(R_n) \subseteq R_n$ and binomial generation of the fixed-level relation ideal, and of Examples~\ref{ex:n12} and~\ref{ex:joint-mtm}) are proved conditionally from explicit motivic, monodromy, analytic, algebraic-group, and intermediate algebraic hypotheses passed as theorem inputs (including quotient triviality and dimension laws, torsion-freeness, rank and saturation conditions, and algebraicity, purity, and stage disjointness where required; not formalized in Lean, and not custom Lean axioms). The motivic and monodromy inputs, analytic $L$-value formulas, geometry of the curves $C_d$, specialization to actual Gamma values, the global all-rational ideal translation step of Theorem~\ref{thm:rohrlich-lang}(1), and the joined derivation of Theorem~\ref{thm:rohrlich-lang}(2) are not formalized as stated. Independently, M.~Kosters~\cite{Kos26} formalized the multiplicative form of Rohrlich's conjecture up to a positive integer power and the fixed-level transcendence-degree formula of Theorem~\ref{thm:rohrlich-lang}(1) from the hypotheses of~\cite{OAI-Mon}, together with an unconditional proof that the level-$12$ relation of Example~\ref{ex:n12} (in reflected form) is not generated by reflection and multiplication.}}
 
 \section{Introduction}
 
 Two fundamental families of periods lie at opposite structural poles of motivic Galois theory: the periods and quasiperiods of pure abelian varieties $A/\Qbar$, governed by connected \emph{reductive} Mumford--Tate groups $\MT(A)$, and the periods of rational mixed Tate motives over number fields, governed by pro-\emph{unipotent} extensions of $\Gm$. Grothendieck's period conjecture \cite{Gro66} predicts that the only algebraic relations among periods are forced by the motivic Galois group, and in particular that pure abelian periods and mixed Tate periods should share no nontrivial algebraic relations over their common Tate subfield $\Qbar(\pi)$. While $\Qbar$-\emph{linear} relations among $1$-periods (including abelian periods and logarithms) are completely described by W\"ustholz's analytic subgroup theorem and the Huber--W\"ustholz theorem \cite{HW22} (see also Bertolin \cite{Ber02} on $1$-motives), nonlinear algebraic independence mixing abelian periods with mixed Tate periods remained open.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig1_rohrlich_lang_trdeg.pdf}
+\caption{Exact Rohrlich--Lang transcendence degree $\trdeg_{\Qbar}(L_n) = 1 + \frac{1}{2}\varphi(n)$ across denominator levels $n \in [3, 60]$. (a)~Previously known unconditional results settled only the three isolated CM levels $n = 3, 4, 6$ ($\trdeg = 2$, Chudnovsky~\cite{Chu76,Chu84}) and the partial lower bound $\trdeg_{\Qbar}(L_5) \ge 2$ (Vasil'ev~\cite{Vas96}, Grinspan~\cite{Gri02}), leaving exact transcendence degrees and relation ideals open for $n = 5$ and all $n \ge 7$. (b)~Theorem~\ref{thm:rohrlich-lang}(1) establishes the exact value $1 + \frac{1}{2}\varphi(n)$ for every $n \ge 3$ (rising to the prime envelope $1 + (n-1)/2$, e.g.\ $\trdeg = 30$ at $n = 59$) and determines the exact polynomial relation ideal via square-root ($q \le 2$) saturation; diamond markers highlight levels where bare functional-equation generation fails ($\FF_2$-rank $2^{t-1}-1 \ge 1$, starting at $n = 12$ in Example~\ref{ex:n12} and reaching rank~$3$ at $n = 60$). By Theorems~\ref{thm:disjointness} and~\ref{thm:rohrlich-lang}(2), every $L_n$ is also linearly disjoint from all mixed Tate periods $\calP_{\MTM}$ over $\Qbar(\pi)$.}
+\label{fig:landscape}
+\end{figure}
 
 A landmark test case of abelian period transcendence is the \emph{Rohrlich--Lang conjecture} \cite{GR78,Lan78a,Lan78b,Wal06,And04}, which predicts that for every integer $n \ge 3$, the field
 \[
@@ -104,84 +114,6 @@ A landmark test case of abelian period transcendence is the \emph{Rohrlich--Lang
 \]
 has exact transcendence degree $1 + \frac{1}{2}\varphi(n)$ over $\Qbar$, and that every polynomial relation over $\Qbar$ among $\pi$ and rational values of the Gamma function stems from the classical translation, reflection, and Gauss multiplication identities (in its literal bare-ideal form, e.g.\ \cite[Conjecture~22]{Wal06}, or more accurately in its positive-root-saturated form, since square-root $2$-torsion relations occur already at $n = 12$ as in Example~\ref{ex:n12} and classically in \cite{Yam75,Del79,Kub79b,Das00}). Classically, unconditional results were known only at isolated CM levels or as partial lower bounds: Chudnovsky \cite{Chu76,Chu84} proved transcendence of $\Gamma(1/4)$ and $\Gamma(1/3)$ (and algebraic independence of $\{\pi, \Gamma(1/4)\}$ and $\{\pi, \Gamma(1/3)\}$); Wolfart and W\"ustholz \cite{WW85} studied transcendence of rational Beta values; Nesterenko \cite{Nes96} proved algebraic independence of $\{\pi, e^\pi, \Gamma(1/4)\}$ (and of $\{\pi, e^{\pi\sqrt{3}}, \Gamma(1/3)\}$); and Vasil'ev \cite{Vas96} and Grinspan \cite{Gri02} proved $\trdeg_{\Qbar}\Qbar(\pi, \Gamma(1/5), \Gamma(2/5)) \ge 2$. Even the exact value $\trdeg_{\Qbar}(L_5) = 3$ remained open unconditionally, although the implication from Grothendieck's period conjecture for CM abelian varieties to the Rohrlich--Lang conjecture is classical \cite[\S24.6]{And04} (via \cite{GR78,KR78,Lan78a,Lan78b,Kub79a}).
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[
-  >=Stealth,
-  every node/.style={font=\sffamily},
-  boxbefore/.style={
-    draw=red!55!black, line width=0.8pt,
-    fill=red!4, rounded corners=3.5pt,
-    inner sep=5pt, align=left,
-    text width=5.55cm, font=\fontsize{7.1}{9.0}\selectfont
-  },
-  boxafter/.style={
-    draw=green!45!black, line width=0.95pt,
-    fill=green!5, rounded corners=3.5pt,
-    inner sep=5pt, align=left,
-    text width=6.10cm, font=\fontsize{7.1}{9.0}\selectfont
-  },
-  pillar/.style={
-    draw=blue!55!black, line width=0.8pt,
-    fill=blue!7, rounded corners=3.5pt,
-    inner sep=4pt, align=center,
-    text width=2.25cm, font=\fontsize{7.1}{8.8}\selectfont\bfseries
-  },
-  colhdr/.style={
-    rounded corners=2.5pt, inner sep=3.5pt,
-    font=\fontsize{7.4}{8.8}\selectfont\bfseries, align=center
-  },
-  arr/.style={
-    ->, line width=1.5pt, draw=blue!60!black
-  }
-]
-
-\node[colhdr, fill=blue!12, text=blue!65!black, minimum width=2.48cm] (h0) at (1.24, 0) {DOMAIN};
-\node[colhdr, fill=red!12, text=red!65!black, minimum width=5.90cm] (h1) at (5.68, 0) {BEFORE THIS PAPER};
-\node[colhdr, fill=green!14, text=green!48!black, minimum width=6.46cm] (h2) at (12.50, 0) {AFTER THIS PAPER};
-
-\node[boxafter, below=0.22cm of h2, minimum height=2.84cm] (a1) {%
-  \raggedright\textbf{Full linear disjointness over $\Qbar(\pi)$}\\[2pt]
-  $\bullet$ For \textbf{every} nonzero abelian variety $A/\Qbar$, the map $\Qbar(P_A) \otimes_{\Qbar(\pi)} \calP_{\MTM} \hookrightarrow \CC$ is \textbf{injective} (via \cite{Goe26a,OAI-Mon,OAI-MT}; only \cite{Goe26a,OAI-Mon} for CM $A$).\\[2pt]
-  $\bullet$ Any transcendence basis of $\Qbar(P_A)$ and any $\Qbar(\pi)$-independent mixed Tate family remain \textbf{jointly algebraically independent} over $\Qbar(\pi)$.\par};
-
-\node[boxbefore, anchor=north, minimum height=2.84cm] (b1) at (h1.south |- a1.north) {%
-  \raggedright\textbf{Two separate period worlds}\\[2pt]
-  $\bullet$ Period conjecture treated separately in recent preprints for $\MTM_{\QQ}(\Qbar)$ \cite{Goe26a} and pure abelian varieties $A/\Qbar$ \cite{OAI-Mon,OAI-MT}; linear $1$-period relations via \cite{HW22}.\\[2pt]
-  $\bullet$ Nonlinear independence mixing abelian periods $P_A$ with mixed Tate periods ($\log p$, $\zeta(2k+1)$, MZVs) over $\Qbar(\pi)$ remained open.\par};
-
-\node[pillar, anchor=north, minimum height=2.84cm] (p1) at (h0.south |- a1.north)
-  {Pure Abelian\\vs.\ Mixed Tate\\Periods\\[4pt]
-   {\normalfont\fontsize{6.4}{7.8}\selectfont\color{blue!55!black}Theorem~\ref{thm:disjointness}}};
-
-\draw[arr] (b1.east) -- (b1.east -| a1.west);
-
-\node[boxafter, below=0.24cm of a1, minimum height=2.88cm] (a2) {%
-  \raggedright\textbf{Saturated Rohrlich--Lang + joint disjointness}\\[2pt]
-  $\bullet$ $\trdeg_{\Qbar}(L_n) = \mathbf{1 + \tfrac{1}{2}\varphi(n)}$ for \textbf{every} $n \ge 3$ (from \cite{OAI-Mon} + classical CM/distribution inputs); exact ideal generated by \textbf{square-root saturated} ($q \le 2$) functional-equation binomials.\\[2pt]
-  $\bullet$ $L_\Gamma \otimes_{\Qbar(\pi)} \calP_{\MTM} \hookrightarrow \CC$: exact rank addition \& ideal extension $I_{L_\Gamma}(Y) = L_\Gamma \otimes_{\Qbar(\pi)} I_{\Qbar(\pi)}(Y)$.\par};
-
-\node[boxbefore, anchor=north, minimum height=2.88cm] (b2) at (h1.south |- a2.north) {%
-  \raggedright\textbf{Isolated CM levels \& partial bounds}\\[2pt]
-  $\bullet$ Transcendence of $\Gamma(\frac{1}{4}), \Gamma(\frac{1}{3})$ \cite{Chu76,Chu84}, Beta values \cite{WW85}, $\{\pi, e^\pi, \Gamma(\frac{1}{4})\}$ \cite{Nes96}, and $\trdeg_{\Qbar}(L_5) \ge 2$ \cite{Vas96,Gri02}; GPC $\Rightarrow$ Rohrlich--Lang classical \cite{And04}.\\[2pt]
-  $\bullet$ Exact $\trdeg_{\Qbar}(L_n) = 1 + \frac{1}{2}\varphi(n)$ (even at $n=5$) and exact relation ideal remained open unconditionally.\par};
-
-\node[pillar, anchor=north, minimum height=2.88cm] (p2) at (h0.south |- a2.north)
-  {Rohrlich--Lang\\Conjecture\\[4pt]
-   {\normalfont\fontsize{6.4}{7.8}\selectfont\color{blue!55!black}Theorem~\ref{thm:rohrlich-lang}}};
-
-\draw[arr] (b2.east) -- (b2.east -| a2.west);
-
-\coordinate (boty) at ($(b2.south) + (0, -0.22)$);
-\node[draw=black!25, line width=0.55pt, fill=black!3, rounded corners=2.5pt,
-      anchor=north, inner sep=4pt, align=center, text width=15.35cm,
-      font=\fontsize{6.6}{8.0}\selectfont, text=black!84] at (7.86, 0 |- boty)
-  {\centering Unified mechanism: Reductive--unipotent Goursat fiber product (Lemma~\ref{lem:goursat}) $+$ pure-transcendental localization (\S\ref{sec:disjointness}) $+$ cyclic curves $C_d : y^d = x(1-x)$ \& $2$-torsion saturation (\S\S\ref{sec:kubert-curves}--\ref{sec:rohrlich-proof}).\par};
-
-\end{tikzpicture}
-\caption{Before and after across the two problems treated in this paper. Top row: separate period-conjecture results in recent preprints for mixed Tate motives \cite{Goe26a} and pure abelian varieties \cite{OAI-Mon,OAI-MT} are unified into full linear disjointness $\Qbar(P_A) \otimes_{\Qbar(\pi)} \calP_{\MTM} \hookrightarrow \CC$ over $\Qbar(\pi)$ for every nonzero abelian variety $A/\Qbar$ (Theorem~\ref{thm:disjointness}). Bottom row: classical CM Gamma results \cite{Chu76,Chu84,WW85,Nes96,Vas96,Gri02} and the classical GPC implication \cite{And04} are upgraded via \cite{OAI-Mon} to the positive-root-saturated Rohrlich--Lang conjecture for every $n \ge 3$ (square-root saturation $q \le 2$) and joint linear disjointness of $L_\Gamma$ and $\calP_{\MTM}$ over $\Qbar(\pi)$ (Theorem~\ref{thm:rohrlich-lang}).}
-\label{fig:landscape}
-\end{figure}
 
 \begin{table}[t]
 \centering
@@ -254,7 +186,7 @@ and the polynomial relation ideal of $Y$ over $L_\Gamma$ is obtained by scalar e
 \end{theorem}
 
 \subsection{Cited recent preprints}
-All main theorems below are proved assuming the cited unrefereed preprints recorded in Table~\ref{tab:inputs}; crucially, the dependency footprint narrows sharply across our results:
+All main theorems below are proved building on the cited recent preprints recorded in Table~\ref{tab:inputs}; crucially, the dependency footprint narrows sharply across our results:
 \begin{itemize}
 \item \textbf{Theorem~\ref{thm:rohrlich-lang}(1) (full Rohrlich--Lang conjecture):} uses \textbf{only} \cite[Theorem~7.3 and \S\S5.3, 8.1]{OAI-Mon} (\textbf{P1}), combined with classical CM Mumford--Tate theory \cite{Poh68,Yu15}, Deligne's period upper bound \cite{Del82}, and classical Fermat-quotient / universal-distribution results \cite{GR78,KR78,Lan78a,Lan78b,Kub79a,Kub79b}. Neither \cite{Goe26a} nor \cite{OAI-MT} is needed.
 \item \textbf{Theorem~\ref{thm:rohrlich-lang}(2) (and Theorem~\ref{thm:disjointness} for CM $A$):} uses \cite{Goe26a} and \textbf{P1} \cite{OAI-Mon} together with classical \cite{Poh68,Yu15}; \cite{OAI-MT} is not needed.
@@ -271,15 +203,15 @@ As documented in \cite[\S1.1 and Table~2]{Goe26a}, \cite{Goe26a} in turn rests o
 \midrule
 \textbf{Companion} & Goel, \emph{Grothendieck's (1966) Period Conjecture Holds for Mixed Tate Motives over Every Number Field} \cite[Thms.~1.1--1.2, Cors.~1.3 \& 3.3, Lem.~4.1(1), Prop.~4.4]{Goe26a} & \S\ref{sec:disjointness} (Thm.~\ref{thm:disjointness}), \S\ref{sec:rohrlich-proof} (Thm.~\ref{thm:rohrlich-lang}(2) \& Ex.~\ref{ex:joint-mtm}) & Compatible presentations, all-weights $2$-adic Galois density over $F(i)$, and $\Ext^1$ period independence for $\MTM_{\QQ}(F)$ (not needed for Thm.~\ref{thm:rohrlich-lang}(1)) \\
 \addlinespace[4pt]
-\textbf{P1} & OpenAI, \emph{Monodromy and algebraic relations among periods} \cite[Thm.~7.3 \& \S\S5.3, 8.1]{OAI-Mon} & \S\ref{sec:disjointness} (Thm.~\ref{thm:disjointness}), \S\ref{sec:rohrlich-proof} (Thm.~\ref{thm:rohrlich-lang}(1)--(2)) & Period orbit lower bound $\trdeg_{\Qbar}\Qbar(c_{\calS}) \ge \dim G$ for compatibly presented systems $\calS$ (\textbf{sole} unrefereed input for Thm.~\ref{thm:rohrlich-lang}(1)) \\
+\textbf{P1} & OpenAI, \emph{Monodromy and algebraic relations among periods} \cite[Thm.~7.3 \& \S\S5.3, 8.1]{OAI-Mon} & \S\ref{sec:disjointness} (Thm.~\ref{thm:disjointness}), \S\ref{sec:rohrlich-proof} (Thm.~\ref{thm:rohrlich-lang}(1)--(2)) & Period orbit lower bound $\trdeg_{\Qbar}\Qbar(c_{\calS}) \ge \dim G$ for compatibly presented systems $\calS$ (the only recent-preprint input for Thm.~\ref{thm:rohrlich-lang}(1)) \\
 \addlinespace[4pt]
 \textbf{P2} & OpenAI, \emph{The Mumford--Tate conjecture for abelian varieties} \cite[Thm.~1.1]{OAI-MT} & \S\ref{sec:disjointness} (Thm.~\ref{thm:disjointness}, non-CM $A$ only) & $G_2(A) = \MT(A)_{\QQ_2}$ for general non-CM abelian varieties $A/\Qbar$ (not needed for CM $A_n$ or Thm.~\ref{thm:rohrlich-lang}; see Rem.~\ref{rem:cm-pohlmann}) \\
 \addlinespace[4pt]
-\textbf{M1, R1} & Inherited via \cite{Goe26a}: motivic universality \cite{KRS26a,KRS26b,CMRR25,Gon19} (\textbf{M1}) and \cite{OAI-OZ} (\textbf{R1}, odd zeta values / $p$-adic \'etale compatibility) & Indirectly via \cite{Goe26a} (and \cite[Thm.~1.1]{OAI-OZ} in Ex.~\ref{ex:joint-mtm}) & Establish the mixed Tate inputs of \cite{Goe26a}; no other unrefereed preprint input is invoked \\
+\textbf{M1, R1} & Inherited via \cite{Goe26a}: motivic universality \cite{KRS26a,KRS26b,CMRR25,Gon19} (\textbf{M1}) and \cite{OAI-OZ} (\textbf{R1}, odd zeta values / $p$-adic \'etale compatibility) & Indirectly via \cite{Goe26a} (and \cite[Thm.~1.1]{OAI-OZ} in Ex.~\ref{ex:joint-mtm}) & Establish the mixed Tate inputs of \cite{Goe26a}; no other recent preprint input is invoked \\
 \bottomrule
 \end{tabular}
 \vspace{0.35\baselineskip}
-\caption{External unrefereed preprints used as inputs (full identifiers and repository links appear in the References).}
+\caption{External recent preprints used as inputs (full identifiers and repository links appear in the References).}
 \label{tab:inputs}
 \end{table}
 
@@ -329,114 +261,8 @@ Finally, let $(m, h) \in (M \times_{\Gm} H)(\overline{K})$. Surjectivity of $p_1
 
 \section{Linear Disjointness of Pure-Abelian and Mixed Tate Period Fields}\label{sec:disjointness}
 
-We now combine Lemma~\ref{lem:goursat} with \cite{Goe26a}, \cite{OAI-Mon}, and \cite{OAI-MT} (or \cite{Poh68,Yu15} in the CM case) to prove Theorem~\ref{thm:disjointness} (Figure~\ref{fig:goursat-loc}).
+We now combine Lemma~\ref{lem:goursat} with \cite{Goe26a}, \cite{OAI-Mon}, and \cite{OAI-MT} (or \cite{Poh68,Yu15} in the CM case) to prove Theorem~\ref{thm:disjointness}.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[
-  >=Stealth,
-  every node/.style={font=\sffamily},
-  mnode/.style={
-    draw=blue!55!black, line width=0.8pt, fill=blue!6, rounded corners=3pt,
-    inner sep=4pt, align=center, font=\fontsize{6.8}{8.4}\selectfont
-  },
-  gnode/.style={
-    draw=teal!60!black, line width=0.85pt, fill=teal!7, rounded corners=3pt,
-    inner sep=4pt, align=center, font=\fontsize{6.9}{8.5}\selectfont
-  },
-  rnode/.style={
-    draw=orange!70!black, line width=0.8pt, fill=orange!7, rounded corners=3pt,
-    inner sep=4pt, align=center, font=\fontsize{6.8}{8.4}\selectfont
-  },
-  snode/.style={
-    draw=green!50!black, line width=0.9pt, fill=green!6, rounded corners=3pt,
-    inner sep=4.5pt, align=center, font=\fontsize{6.6}{8.3}\selectfont
-  },
-  lstep/.style={
-    draw=blue!55!black, line width=0.8pt, fill=blue!6, rounded corners=3pt,
-    inner sep=4.5pt, align=left, text width=6.45cm, font=\fontsize{6.6}{8.3}\selectfont
-  },
-  ostep/.style={
-    draw=orange!70!black, line width=0.8pt, fill=orange!6, rounded corners=3pt,
-    inner sep=4.5pt, align=left, text width=6.45cm, font=\fontsize{6.6}{8.3}\selectfont
-  },
-  gstep/.style={
-    draw=green!50!black, line width=0.9pt, fill=green!6, rounded corners=3pt,
-    inner sep=4.5pt, align=left, text width=6.45cm, font=\fontsize{6.6}{8.3}\selectfont
-  }
-]
-
-\node[anchor=west, font=\fontsize{6.9}{8.2}\selectfont\bfseries, text=blue!60!black]
-  (ha) at (0.20, 0) {(a) Reductive--Unipotent Goursat Fiber Product};
-
-\node[gnode, minimum width=4.85cm] (G) at (3.62, -0.92)
-  {\textbf{Closed subgroup $G \subseteq M \times_{\Gm} H_W$}\\
-   {\fontsize{6.3}{7.6}\selectfont $2$-adic monodromy of $H^1(A) \oplus V_W \oplus \QQ(-1)$}};
-
-\node[mnode, minimum width=2.82cm] (M) at (1.72, -2.42)
-  {\textbf{$M = \operatorname{MT}(A)$}\\
-   {\fontsize{6.2}{7.5}\selectfont connected \textbf{reductive}}\\
-   {\fontsize{6.2}{7.5}\selectfont $M^1 = \ker(\mu)$}};
-
-\node[mnode, minimum width=2.92cm] (H) at (5.52, -2.42)
-  {\textbf{$H_W = U_W \rtimes \Gm$}\\
-   {\fontsize{6.2}{7.5}\selectfont $U_W$ connected \textbf{unipotent}}\\
-   {\fontsize{6.2}{7.5}\selectfont $U_W = \ker(\nu)$}};
-
-\node[rnode, minimum width=2.55cm] (Gm) at (3.62, -3.65)
-  {\textbf{$\Gm = \GL(\QQ(-1))$}};
-
-\draw[->, line width=0.95pt, blue!55!black] (G.south west) ++(0.65,0) -- (M.north)
-  node[midway, left, font=\fontsize{6.4}{7.4}\selectfont] {$p_1 \twoheadrightarrow$};
-\draw[->, line width=0.95pt, blue!55!black] (G.south east) ++(-0.65,0) -- (H.north)
-  node[midway, right, font=\fontsize{6.4}{7.4}\selectfont] {$p_2 \twoheadrightarrow$};
-\draw[->, line width=0.85pt, orange!65!black] (M.south) -- (Gm.west)
-  node[midway, below left, font=\fontsize{6.4}{7.4}\selectfont] {$\mu$};
-\draw[->, line width=0.85pt, orange!65!black] (H.south) -- (Gm.east)
-  node[midway, below right, font=\fontsize{6.4}{7.4}\selectfont] {$\nu$};
-
-\node[snode, text width=6.55cm, below=0.38cm of Gm] (goursat) {%
-  \centering\textbf{Goursat on $G_1 = G \cap (M^1 \times U_W)$:}\\[2pt]
-  $U_W / N_2 = (U_W / N_2)^\circ \cong (M^1 / N_1)^\circ = (M^1)^\circ / (N_1 \cap (M^1)^\circ)$\\[2pt]
-  \textbf{unipotent} $\cap$ \textbf{reductive} $= \{1\}$ in char.~$0$\\[1pt]
-  $\implies N_1 = M^1,\; N_2 = U_W$\\[1pt]
-  $\Longrightarrow \mathbf{G = M \times_{\Gm} H_W}$ \quad ($\dim G = \dim M + \dim U_W$)\par};
-
-\node[anchor=west, font=\fontsize{6.9}{8.2}\selectfont\bfseries, text=teal!60!black]
-  (hb) at (7.68, 0) {(b) Algebraic $\Rightarrow$ Linear Disjointness ($k_0 = \Qbar(\pi)$)};
-
-\node[lstep, below=0.22cm of hb.south west, anchor=north west] (s1) {%
-  \raggedright\textbf{Step 3: Orbit squeeze (\cite{OAI-Mon} + \cite{Del82} + torsor $\calT(\calC_W)$)}\\[2pt]
-  $\dim M + \dim U_W \le \trdeg_{\Qbar}(K_1 K_2) \le \trdeg_{\Qbar}(K_1) + \trdeg_{\Qbar}(K_2) - 1 \le \dim M + \dim U_W$\\[1pt]
-  $\implies K_1 = \Qbar(P_A)$ and $K_2 = \Qbar(P_{V_W}, \pi)$ are \textbf{algebraically disjoint} over $k_0$.\par};
-
-\node[ostep, below=0.30cm of s1] (s2) {%
-  \raggedright\textbf{Step 4a: Unipotent exponential $\exp : \Lie(U_W)_{\Qbar} \xrightarrow{\sim} U_{W,\Qbar}$}\\[2pt]
-  $\Qbar[\calT(\calC_W)] \cong \Qbar[t, t^{-1}][Y_1, \dots, Y_{\rho_W}]$ \quad ($t \mapsto 2\pi i$, $\rho_W = \dim U_W$)\\[1pt]
-  $\implies K_2 = k_0(y_1, \dots, y_{\rho_W})$ is \textbf{purely transcendental} over $k_0$.\par};
-
-\node[gstep, below=0.30cm of s2] (s3) {%
-  \raggedright\textbf{Step 4b: Exact localization \& directed union}\\[2pt]
-  $y_1, \dots, y_{\rho_W}$ alg.\ indep.\ \mbox{over $K_1$} $\implies K_1 \otimes_{k_0} k_0[y_1, \dots, y_{\rho_W}] \hookrightarrow K_1 K_2$.\\[1pt]
-  Localize at $k_0[y_1, \dots, y_{\rho_W}] \setminus \{0\} \implies K_1 \otimes_{k_0} K_2 \hookrightarrow K_1 K_2$.\\[1pt]
-  $\Longrightarrow \Qbar(P_A) \otimes_{\Qbar(\pi)} \calP_{\MTM} \hookrightarrow \CC$ \quad (pure $A$; fails for Kummer $1$-motives).\par};
-
-\draw[->, line width=1.1pt, teal!60!black] (s1.south) -- (s2.north);
-\draw[->, line width=1.1pt, teal!60!black] (s2.south) -- (s3.north);
-
-\begin{scope}[on background layer]
-  \coordinate (a_east) at ($(goursat.south east) + (0.20, 0)$);
-  \coordinate (b_se) at ($(s3.south east) + (0.20, -0.18)$);
-  \draw[draw=black!35, line width=0.7pt, fill=black!1.5, rounded corners=4pt]
-    ($(ha.north west) + (-0.18, 0.14)$) rectangle (a_east |- b_se);
-  \draw[draw=black!35, line width=0.7pt, fill=black!1.5, rounded corners=4pt]
-    ($(hb.north west) + (-0.18, 0.14)$) rectangle (b_se);
-\end{scope}
-
-\end{tikzpicture}
-\caption{Proof architecture of Theorem~\ref{thm:disjointness}. Left: the connected $2$-adic monodromy group $G$ of $H^1(A) \oplus V_W \oplus \QQ(-1)$ projects onto reductive $M = \MT(A)$ and unipotent-by-$\Gm$ $H_W = U_W \rtimes \Gm$ compatibly on $\QQ(-1)$, forcing $G = M \times_{\Gm} H_W$ by Lemma~\ref{lem:goursat}. Right: the period orbit squeeze yields algebraic disjointness over $k_0 = \Qbar(\pi)$, and the unipotent exponential $\exp : \Lie(U_W)_{\Qbar} \xrightarrow{\sim} U_{W,\Qbar}$ makes $K_2/k_0$ purely transcendental, upgrading algebraic disjointness to linear disjointness via exact localization.}
-\label{fig:goursat-loc}
-\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:disjointness}]
 Because $\calP_{\MTM}$ is the directed union over all number fields $F \subset \Qbar$ and all finitely generated full Tannakian subcategories $\calC_W \subset \MTM_{\QQ}(F)$ generated by $\QQ(1)$ and a single finite-dimensional compatibly presented path object $V_W$ \cite[Theorem~1.2 and Corollary~3.3]{Goe26a}---equivalently tensor-generated by $V_W \oplus \QQ(-1)$, since $\QQ(1) = \QQ(-1)^\vee$---it suffices to prove that for every such $F$ and $\calC_W$, the fields
@@ -574,6 +400,14 @@ where $B_{1, \chi} = \frac{1}{f}\sum_{b=1}^{f-1} b\chi(b) \neq 0$ by \cite[Thm.~
 (3) On $\overline{V}_n$, reflection gives $\Gamma(\langle x \rangle)\Gamma(\langle -x \rangle) = \pi/\sin(\pi\langle x \rangle) \in \Qbar^\times \cdot \pi$, so $\gamma(-x) = -\gamma(x)$ (and $\gamma([x]^-) = \gamma(x)$). For every $m \mid n$ and $x \in m Q_n$, Gauss multiplication gives $\prod_{my = x} \Gamma(\langle y \rangle) = (2\pi)^{(m-1)/2} m^{1/2 - \langle x \rangle} \Gamma(\langle x \rangle)$ when $x \neq 0$, hence $\sum_{my = x} \gamma(y) = \gamma(x)$; when $x = 0$, pairing $k/m$ with $(m-k)/m$ (and using $\Gamma(1/2) = \sqrt{\pi}$) gives $\prod_{k=1}^{m-1} \Gamma(k/m) \in \Qbar^\times \cdot \pi^{(m-1)/2}$, hence $\sum_{my = 0} \gamma(y) = 0 = \gamma(0)$. Thus $\gamma$ factors through a surjection $\calU_n^- \twoheadrightarrow \overline{V}_n$, giving $\dim_{\QQ}(\overline{V}_n) \le \dim_{\QQ}(\calU_n^-) \le \frac{1}{2}\varphi(n)$. Picking $d_n := \dim_{\QQ}(\overline{V}_n)$ elements $\Gamma(a_1/n), \dots, \Gamma(a_{d_n}/n)$ whose images form a $\QQ$-basis of $\overline{V}_n$, every $\Gamma(a/n)$ satisfies a nontrivial monomial relation $\Gamma(a/n)^N = c\,\pi^{\beta_0}\prod_{j=1}^{d_n} \Gamma(a_j/n)^{\beta_j}$ ($N \ge 1$, $c \in \Qbar^\times$), so $L_n$ is algebraic over $\Qbar(\pi, \Gamma(a_1/n), \dots, \Gamma(a_{d_n}/n))$, whence $\trdeg_{\Qbar}(L_n) \le 1 + d_n \le 1 + \frac{1}{2}\varphi(n)$.
 \end{proof}
 
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig2_pochhammer_cm_geometry.pdf}
+\caption{Geometric and Hodge-theoretic ingredients of Lemma~\ref{lem:cyclic-curves} for the cyclic curves $C_d : y^d = x(1 - x)$. (a)~The Pochhammer commutator loop $\gamma_0 = [\alpha_0, \alpha_1]$ in $\PP^1(\CC) \setminus \{0, 1, \infty\}$ traverses the branch cut $[0, 1]$ on four sheets carrying monodromy factors $1$, $\zeta_d^{-k}$, $\zeta_d^{-2k}$, and $\zeta_d^{-k}$, lifting to a closed Betti $1$-cycle $\widetilde{\gamma}_0 \in H_1(C_d(\CC), \ZZ)$ whose period against $\omega_k = dx/y^k$ evaluates to $\varepsilon_k (1 - \zeta_d^{-k})^2 B(1 - k/d, 1 - k/d) \in L_d$. (b)~Decomposition of the $\langle \sigma \rangle$-eigenspaces on $\mu_d$ for $d = 5$ (first newly resolved level, $g = 2$, all primitive) and $d = 12$ ($g = 5$, showing primitive holomorphic differentials $\Phi_{12} = \{7, 11\}$, primitive second-kind differentials $\{1, 5\}$, imprimitive pullbacks from $C_3, C_4, C_6$, and excluded $k = 0, 6$).}
+\label{fig:pochhammer-cm}
+\end{figure}
+
 \begin{lemma}[Cyclic Curve Family $C_d : y^d = x(1 - x)$ and Mumford--Tate Dimension]\label{lem:cyclic-curves}
 For every integer $d \ge 3$, let $C_d$ be the smooth projective curve over $\QQ$ normalizing the affine curve $y^d = x(1 - x)$, with Jacobian $J(C_d)/\QQ$.
 \begin{enumerate}
@@ -601,7 +435,7 @@ Over $\QQ(\zeta_d)$, the automorphism $\sigma : (x, y) \mapsto (x, \zeta_d y)$ a
 Since $k \neq d/2$, we have $(2k - d)/\kappa \neq 0$. When $d$ is even ($\kappa = 2$), $\sigma$ sends $y^{d/2} \mapsto -y^{d/2}$ and swaps the two points above $\infty$; in both parities the local stabilizer of each point above $\infty$ is $\langle \sigma^\kappa \rangle$, which multiplies $\omega_k$ by $\zeta_d^{-\kappa k} = \zeta_{d/\kappa}^{-k} \neq 1$ while fixing $d\eta/\eta = \frac{\kappa}{d}dw/w$. Consequently $\Res_\infty(\omega_k) = 0$ at every point above $\infty$. Thus $\omega_k$ is of the second kind for all $k \in \Omega_d$, and is holomorphic (first kind) if and only if $(2k - d)/\kappa - 1 \ge 0$, i.e., if and only if $d/2 < k < d$ (precisely $(d - \kappa)/2 = g(C_d)$ values of $k$).
 \end{itemize}
 
-Let $\gamma_0 = [\alpha_0, \alpha_1]$ be the Pochhammer commutator loop in $\PP^1(\CC) \setminus \{0, 1, \infty\}$ around $0$ and $1$. Because the monodromy of $y = (x(1 - x))^{1/d}$ around both $0$ and $1$ is multiplication by $\zeta_d$ (hence abelian), $\gamma_0$ lifts to a closed Betti $1$-cycle $\widetilde{\gamma}_0 \in H_1(C_d(\CC), \ZZ)$ (taking the principal real branch of $y$ on $(0, 1)$ at $1/2$). Since $1 - k/d \in (0, 1)$ for every $k \in \Omega_d$, the real Beta integral $\int_0^1 x^{-k/d}(1 - x)^{-k/d}\,dx$ converges directly, and with the standard Pochhammer loop orientation \cite[\S12.43]{WW27} (up to a root of unity $\varepsilon_k \in \pm\langle \zeta_d \rangle \subset \mu_{2d}$ depending on basepoint and traversal orientation),
+Let $\gamma_0 = [\alpha_0, \alpha_1]$ be the Pochhammer commutator loop in $\PP^1(\CC) \setminus \{0, 1, \infty\}$ around $0$ and $1$ (Figure~\ref{fig:pochhammer-cm}(a)). Because the monodromy of $y = (x(1 - x))^{1/d}$ around both $0$ and $1$ is multiplication by $\zeta_d$ (hence abelian), $\gamma_0$ lifts to a closed Betti $1$-cycle $\widetilde{\gamma}_0 \in H_1(C_d(\CC), \ZZ)$ (taking the principal real branch of $y$ on $(0, 1)$ at $1/2$). Since $1 - k/d \in (0, 1)$ for every $k \in \Omega_d$, the real Beta integral $\int_0^1 x^{-k/d}(1 - x)^{-k/d}\,dx$ converges directly, and with the standard Pochhammer loop orientation \cite[\S12.43]{WW27} (up to a root of unity $\varepsilon_k \in \pm\langle \zeta_d \rangle \subset \mu_{2d}$ depending on basepoint and traversal orientation),
 \[
   \int_{\widetilde{\gamma}_0} \omega_k \;=\; \varepsilon_k (1 - \zeta_d^{-k})^2\, B\!\left(1 - \frac{k}{d},\, 1 - \frac{k}{d}\right) \;=\; \varepsilon_k (1 - \zeta_d^{-k})^2\, \frac{\Gamma(1 - k/d)^2}{\Gamma(2 - 2k/d)} \qquad (\forall\, k \in \Omega_d).
 \]
@@ -648,104 +482,8 @@ Therefore $X_*(\MT(A_n))_{\CC}$ projects nontrivially onto precisely the trivial
 
 \section{Proof of the Rohrlich--Lang Conjecture and Worked Examples}\label{sec:rohrlich-proof}
 
-We now assemble Theorem~\ref{thm:disjointness} and Lemmas~\ref{lem:kubert}--\ref{lem:cyclic-curves} to prove Theorem~\ref{thm:rohrlich-lang} (Figure~\ref{fig:rohrlich-squeeze}).
+We now assemble Theorem~\ref{thm:disjointness} and Lemmas~\ref{lem:kubert}--\ref{lem:cyclic-curves} to prove Theorem~\ref{thm:rohrlich-lang}.
 
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[
-  >=Stealth,
-  every node/.style={font=\sffamily},
-  lbox/.style={
-    draw=blue!55!black, line width=0.8pt, fill=blue!6, rounded corners=3pt,
-    inner sep=4pt, align=left, text width=3.38cm, font=\fontsize{6.5}{8.1}\selectfont
-  },
-  rbox/.style={
-    draw=purple!60!black, line width=0.8pt, fill=purple!6, rounded corners=3pt,
-    inner sep=4pt, align=left, text width=3.38cm, font=\fontsize{6.5}{8.1}\selectfont
-  },
-  cbox/.style={
-    draw=green!50!black, line width=0.9pt, fill=green!7, rounded corners=3pt,
-    inner sep=4.5pt, align=center, text width=7.22cm, font=\fontsize{6.4}{8.1}\selectfont
-  },
-  satbox/.style={
-    draw=orange!70!black, line width=0.85pt, fill=orange!6, rounded corners=3pt,
-    inner sep=4pt, align=left, text width=6.28cm, font=\fontsize{6.5}{8.2}\selectfont
-  },
-  obsbox/.style={
-    draw=purple!60!black, line width=0.8pt, fill=purple!6, rounded corners=3pt,
-    inner sep=4pt, align=left, text width=6.28cm, font=\fontsize{6.5}{8.2}\selectfont
-  },
-  idbox/.style={
-    draw=green!50!black, line width=0.9pt, fill=green!7, rounded corners=3pt,
-    inner sep=4pt, align=left, text width=6.28cm, font=\fontsize{6.5}{8.2}\selectfont
-  }
-]
-
-\node[anchor=west, font=\fontsize{7.2}{8.6}\selectfont\bfseries, text=blue!60!black]
-  (ha) at (0.20, 0) {(a) Two-Sided Squeeze for $\trdeg_{\Qbar}(L_n) = 1 + \frac{1}{2}\varphi(n)$};
-
-\node[lbox, below=0.22cm of ha.south west, anchor=north west] (lower) {%
-  \raggedright\textbf{Lower Bound (Lemma~\ref{lem:cyclic-curves})}\\[2pt]
-  $\bullet$ Cyclic curves $C_d : y^d = x(1-x)$ ($3 \le d \mid n$), $A_n = \prod J(C_d)$.\\[2pt]
-  $\bullet$ Pochhammer Beta integrals:\\
-  \quad $\Qbar(P_{A_n}) \subseteq L_n$.\\[2pt]
-  $\bullet$ Generalized Bernoulli:\\
-  \quad $\overline{\chi}_{d_0}(\lambda_{d_0}) = (2 - \chi_{d_0}(2)) B_{1,\overline{\chi}_{d_0}} \neq 0$.\\[2pt]
-  $\Rightarrow \dim\operatorname{MT}(A_n) = \mathbf{1 + \tfrac{1}{2}\varphi(n)}$\par};
-
-\node[rbox, right=0.22cm of lower.north east, anchor=north west] (upper) {%
-  \raggedright\textbf{Upper Bound (Lemma~\ref{lem:kubert})}\\[2pt]
-  $\bullet$ Universal distribution $\calU_n = \calU_n^+ \oplus \calU_n^-$ on $Q_n = \frac{1}{n}\ZZ/\ZZ$.\\[2pt]
-  $\bullet$ Integral base-$\ell$ top-digit bound:\\
-  \quad $\dim_{\QQ}(\calU_n) \le |Z_n| = \varphi(n)$.\\[2pt]
-  $\bullet$ Even $h_a, f_0$ \& odd $b_a$:\\
-  \quad $\dim_{\QQ}(\calU_n^{\pm}) = \frac{1}{2}\varphi(n)$.\\[2pt]
-  $\implies \mathbf{U_{\ZZ}(n) \cong \ZZ^{\varphi(n)}}$ free\par};
-
-\node[cbox, below=0.42cm of lower.south west, anchor=north west] (sq) {%
-  \centering$\mathbf{1 + \tfrac{1}{2}\varphi(n)} = \dim\operatorname{MT}(A_n) = \trdeg_{\Qbar}\Qbar(P_{A_n}) \le \trdeg_{\Qbar}(L_n)$\\[1.5pt]
-  $\le 1 + \dim_{\QQ}(\overline{V}_n) \le 1 + \dim_{\QQ}(\calU_n^-) \le \mathbf{1 + \tfrac{1}{2}\varphi(n)}$\\[3pt]
-  \textbf{Equality everywhere:} $\calU_n^- \xrightarrow{\sim} \overline{V}_n$, $L_n / \Qbar(P_{A_n})$ algebraic\\
-  $\Longrightarrow L_\Gamma \otimes_{\Qbar(\pi)} \calP_{\MTM} \hookrightarrow \CC$\par};
-
-\draw[->, line width=1.05pt, blue!55!black] (lower.south) -- (lower.south |- sq.north);
-\draw[->, line width=1.05pt, purple!60!black] (upper.south) -- (upper.south |- sq.north);
-
-\node[anchor=west, font=\fontsize{6.9}{8.2}\selectfont\bfseries, text=orange!70!black]
-  (hb) at (8.22, 0) {(b) Square-Root Saturation ($q \le 2$; $n = 12$)};
-
-\node[satbox, below=0.22cm of hb.south west, anchor=north west] (s12a) {%
-  \raggedright\textbf{Exact level-$12$ positive square-root identity (Example~\ref{ex:n12}):}\\[2pt]
-  $\Gamma(\tfrac{1}{12})\,\Gamma(\tfrac{6}{12}) = c\,\Gamma(\tfrac{3}{12})\,\Gamma(\tfrac{4}{12})$, \quad $c = \sqrt{2 \cdot 3^{3/4}\sin(5\pi/12)} > 0$.\\[1.5pt]
-  Duplication, triplication, and reflection force its \textbf{square} ($q = 2$).\par};
-
-\node[obsbox, below=0.28cm of s12a] (s12b) {%
-  \raggedright\textbf{Sign-flip obstruction against bare functional-equation ideal:}\\[2pt]
-  Flip $X_j \mapsto -X_j$ for $j \in \{1, 5, 7, 11\}$ (fix $X_0$ and all other $X_j$):\\[1.5pt]
-  $\bullet$ Preserves \textbf{every} bare level-$12$ reflection \& Gauss relation.\\
-  $\bullet$ Reverses $X_1 X_6$ \textbf{only}, so $(X_1 X_6 - c X_3 X_4)^q$ is nonzero at the flipped point (not in radical).\par};
-
-\node[idbox, below=0.28cm of s12b] (s12c) {%
-  \raggedright\textbf{Exact $2$-torsion saturation (Theorem~\ref{thm:rohrlich-lang}(1), \cite{Kub79b}):}\\[2pt]
-  $U_{\ZZ}(n)$ free $\implies 2\,\mathrm{Sat}(R_n) \subseteq R_n$ for \textbf{every} $n \ge 3$ ($\mathbb{F}_2$-rank $2^{t-1}-1$).\\
-  $I_{\Qbar}(v) = \langle X^{\delta^+} - v^\delta X^{\delta^-} : 2\delta \in R_n \rangle$: \textbf{square roots always suffice!}\par};
-
-\draw[->, line width=1.0pt, orange!70!black] (s12a.south) -- (s12b.north);
-\draw[->, line width=1.0pt, green!50!black] (s12b.south) -- (s12c.north);
-
-\begin{scope}[on background layer]
-  \coordinate (a_east) at ($(sq.south east) + (0.18, 0)$);
-  \coordinate (b_se) at ($(s12c.south east) + (0.18, -0.18)$);
-  \draw[draw=black!35, line width=0.7pt, fill=black!1.5, rounded corners=4pt]
-    ($(ha.north west) + (-0.16, 0.14)$) rectangle (a_east |- b_se);
-  \draw[draw=black!35, line width=0.7pt, fill=black!1.5, rounded corners=4pt]
-    ($(hb.north west) + (-0.16, 0.14)$) rectangle (b_se);
-\end{scope}
-
-\end{tikzpicture}
-\caption{Proof architecture of Theorem~\ref{thm:rohrlich-lang}. Left: two-sided dimension squeeze matching the cyclic-curve Mumford--Tate lower bound (Lemma~\ref{lem:cyclic-curves}) with the universal odd-distribution upper bound (Lemma~\ref{lem:kubert}) at $1 + \frac{1}{2}\varphi(n)$, making $L_n / \Qbar(P_{A_n})$ algebraic and transferring linear disjointness from Theorem~\ref{thm:disjointness} to $L_\Gamma$. Right: why square-root saturation ($q = 2$) is both necessary at $n = 12$ (Example~\ref{ex:n12}) and always sufficient for every $n \ge 3$ (here $t$ denotes the number of distinct prime divisors of $n$, or of $n/2$ when $n \equiv 2 \pmod 4$).}
-\label{fig:rohrlich-squeeze}
-\end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:rohrlich-lang}]
 (1) For every integer $n \ge 3$, Lemma~\ref{lem:cyclic-curves} together with classical CM Mumford--Tate theory \cite{Poh68,Yu15}, the period orbit lower bound \cite[Theorem~7.3 and \S\S5.3, 8.1]{OAI-Mon}, and Deligne's period upper bound \cite[Prop.~1.6 and Main Thm.~2.11]{Del82} (cf.\ \cite[\S7.5]{And04}; Remark~\ref{rem:cm-pohlmann}) gives
@@ -837,7 +575,7 @@ Remark~\ref{rem:pure-abelian} explains why Theorem~\ref{thm:disjointness} requir
 
 \section*{Acknowledgments}
 
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 {\raggedright
 \begin{thebibliography}{OAI-Mon}
