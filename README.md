@@ -1,9 +1,9 @@
 # The Rohrlich–Lang Conjecture Holds; Abelian and Mixed Tate Periods Are Disjoint
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v4` (2026-12-22)  
+**Version:** `v5` (2026-12-23)  
 **Permanent record:** https://mathpreprints.org/FAQDA.GNPJW  
-**Preprint (Zenodo, v4):** https://doi.org/10.5281/zenodo.25546061  
+**Preprint (Zenodo, v5):** https://doi.org/10.5281/zenodo.25549897  
 **Zenodo Concept DOI:** https://doi.org/10.5281/zenodo.25148886  
 **Hexagon Math:** https://hexagonmath.org/2612.01638
 
@@ -17,13 +17,13 @@ Lean 4 source: https://github.com/david44hello/paper_rohrlich-lang-abelian-mixed
 
 ## Contents
 
-- `paper/rohrlich_lang_abelian_mixed_tate_periods_v4.pdf` — Preprint manuscript PDF (`v4`, 19 pages).
-- `paper/rohrlich_lang_abelian_mixed_tate_periods_v4.tex` — Public LaTeX source (`v4`).
-- `paper/fig1_rohrlich_lang_trdeg.pdf`, `paper/fig2_pochhammer_cm_geometry.pdf` — Vector PDF figures for `v4`.
+- `paper/rohrlich_lang_abelian_mixed_tate_periods_v5.pdf` — Preprint manuscript PDF (`v5`, 19 pages).
+- `paper/rohrlich_lang_abelian_mixed_tate_periods_v5.tex` — Public LaTeX source (`v5`).
+- `paper/fig1_rohrlich_lang_trdeg.pdf`, `paper/fig2_pochhammer_cm_geometry.pdf` — Vector PDF figures for `v5`.
 - `lean/` & `comparator/` — Lean 4 formalization companion and sandboxed `lake comparator` challenge suite (Apache License, Version 2.0; unchanged from tag `v3`).
 - `SHA256SUMS` — SHA-256 checksums for all tracked repository files.
 
-Earlier versions (`v1.03`, `v2`, and `v3`) remain available at their tags.
+Earlier versions (`v1.03`, `v2`, `v3`, and `v4`) remain available at their tags.
 
 ## License
 
